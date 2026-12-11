@@ -13,7 +13,7 @@ REPEATS ?= 2
 TIMEOUT ?= 16
 WORKERS ?= 1
 
-.PHONY: help all \
+.PHONY: actions actions-audit actions-logs actions-logs-all actions-rerun actions-cancel hooks ci help all \
         bench-all bench-pipeline bench-latex bench-publish bench-research sync-all check-all \
         latex build-latex release-map reports book report ic monolith proposal poster \
         editorial cards minibooks notebooks slides \
@@ -23,65 +23,72 @@ WORKERS ?= 1
 
 all: help
 
+ACTIONS_REPOS = .
+UI            = sh .scripts/ui.sh
+
 ### ================================
 ### HELP & DOCUMENTATION
 ### ================================
 help:
-	_e=$$'\e'; \
-	cmd() { printf "    $${_e}[36mmake %-22s$${_e}[0m %s\n" "$$1" "$$2"; }; \
-	sec() { printf "\n  $${_e}[1;33m%s$${_e}[0m\n" "$$1"; }; \
-	printf "\n  $${_e}[1;37mNetwork Flow — Suíte de Pesquisa & Implementações em Grafos$${_e}[0m\n"; \
-	printf "  ============================================================\n"; \
-	sec "Pipelines de Benchmark & Publicação:"; \
-	cmd "bench-publish"    "Benchmark (80 instâncias) + gera artefatos + compila relatórios (PDFs)"; \
-	cmd "bench-research"   "Pipeline total do zero: DIMACS + benchmark + compila toda a suíte LaTeX"; \
-	cmd "bench-all"        "Benchmark completo + sincronização de tabelas/gráficos (sem compilar PDFs)"; \
-	cmd "sync-all"         "Sincroniza algoritmos C++, gera artefatos e reconstrói o monólito"; \
-	cmd "check-all"        "Valida headers C++23, compilação de drivers, testes e integridade de sync"; \
-	sec "Compilação de Relatórios & Livro:"; \
-	cmd "reports"          "Compila os relatórios institucionais (ic.pdf, report.pdf, monolith.pdf, poster.pdf)"; \
-	cmd "latex"            "Compila todos os documentos da suíte LaTeX (6 PDFs)"; \
-	cmd "book"             "Compila exclusivamente a monografia do livro (book.pdf)"; \
-	cmd "report"           "Compila o relatório formal institucional UFABC (report.pdf)"; \
-	cmd "ic"               "Compila o texto da IC com leitura limpa (ic.pdf)"; \
-	cmd "monolith"         "Gera e compila o monólito autocontido para Overleaf (monolith.pdf)"; \
-	cmd "proposal"         "Compila a proposta do projeto de pesquisa (proposal.pdf)"; \
-	cmd "poster"           "Compila o pôster do Simpósio de IC da UFABC (poster.pdf)"; \
-	sec "Artefatos Editoriais Vivos (Pós-IC):"; \
-	cmd "editorial"        "Compila todas as famílias editoriais (cards, minibooks, notebooks, slides)"; \
-	cmd "cards"            "Compila os cards de referência rápida (latex/cards)"; \
-	cmd "minibooks"        "Compila os mini-books monotemáticos (latex/minibooks)"; \
-	cmd "notebooks"        "Compila os cadernos ICPC e Maratona (latex/notebooks)"; \
-	cmd "slides"           "Compila as apresentações Beamer (latex/slides)"; \
-	sec "Módulos Individuais & Experimentos:"; \
-	cmd "dimacs"           "Gera todas as 80 instâncias de referência DIMACS + suíte bipartida"; \
-	cmd "bench"            "Executa todos os benchmarks (IC e Livro/Pós-IC)"; \
-	cmd "bench-ic"         "Executa e gera exclusivamente os benchmarks da IC (latex/tables, latex/figures)"; \
-	cmd "bench-book"       "Executa e gera os benchmarks do Livro / Pós-IC (latex/book/tables, latex/book/figures)"; \
-	cmd "bench-smoke"      "Smoke-test rápido: 1 instância .max e 1 .min (para depuração rápida)"; \
-	cmd "bench-artifacts"  "Gera tabelas finais (compactas, exaustivas) e gráficos para LaTeX"; \
-	sec "Módulos de Código & Experimentos:"; \
-	cmd "impl"             "Valida a sintaxe C++23 de todos os headers de algoritmos"; \
-	cmd "apps"             "Compila e executa as aplicações reais (Segmentação de Imagens)"; \
-	cmd "exp"              "Compila os drivers executáveis de benchmark (maxflow/mincost)"; \
-	cmd "generate"         "Gera instâncias sintéticas adicionais (grade, esparsas, piores casos)"; \
-	cmd "dimacs"           "Baixa geradores oficiais e cria instâncias canônicas DIMACS"; \
-	sec "Qualidade, Formatação & Git:"; \
-	cmd "test"             "Executa a suíte de testes de algoritmos e aplicações"; \
-	cmd "format"           "Formata todos os códigos C++ (clang-format) e documentação (prettier)"; \
-	cmd "clang-format"     "Formata exclusivamente códigos C++ (.hpp/.cpp) com clang-format"; \
-	cmd "prettier"         "Formata exclusivamente arquivos Markdown (.md) com prettier"; \
-	cmd "sync-code"        "Sincroniza algoritmos das Implementações com o LaTeX e monólito"; \
-	cmd "setup"            "Configura os githooks locais e permissões canônicas"; \
-	sec "Limpeza:"; \
-	cmd "clean"            "Limpa artefatos de compilação em todos os submódulos"; \
-	cmd "distclean"        "Expurga tudo incluindo instâncias DIMACS geradas"; \
-	cmd "clean-results"    "Remove resultados de medições, tabelas e gráficos gerados"; \
-	sec "Parâmetros de Benchmark (Customizáveis via CLI):"; \
-	printf "    $${_e}[90m%-22s$${_e}[0m %s\n" "WORKERS=1" "Trabalhadores concorrentes (padrão: 1, rigor científico)"; \
-	printf "    $${_e}[90m%-22s$${_e}[0m %s\n" "REPEATS=2" "Repetições por algoritmo em cada instância (padrão: 2)"; \
-	printf "    $${_e}[90m%-22s$${_e}[0m %s\n" "TIMEOUT=16" "Tempo limite em segundos por algoritmo (padrão: 16s)"; \
-	echo ""
+	. ./.scripts/ui.sh; \
+	printf "\n  Network Flow — Suíte de Pesquisa & Implementações em Grafos\n"; \
+	_ui_help_sec "Pipelines de Benchmark & Publicação:"; \
+	_ui_help_cmd "bench-publish"    "Benchmark (80 instâncias) + gera artefatos + compila relatórios (PDFs)"; \
+	_ui_help_cmd "bench-research"   "Pipeline total do zero: DIMACS + benchmark + compila toda a suíte LaTeX"; \
+	_ui_help_cmd "bench-all"        "Benchmark completo + sincronização de tabelas/gráficos (sem compilar PDFs)"; \
+	_ui_help_cmd "sync-all"         "Sincroniza algoritmos C++, gera artefatos e reconstrói o monólito"; \
+	_ui_help_cmd "check-all"        "Valida headers C++23, compilação de drivers, testes e integridade de sync"; \
+	_ui_help_sec "Compilação de Relatórios & Livro:"; \
+	_ui_help_cmd "reports"          "Compila os relatórios institucionais (ic.pdf, report.pdf, monolith.pdf, poster.pdf)"; \
+	_ui_help_cmd "latex"            "Compila todos os documentos da suíte LaTeX (6 PDFs)"; \
+	_ui_help_cmd "book"             "Compila exclusivamente a monografia do livro (book.pdf)"; \
+	_ui_help_cmd "report"           "Compila o relatório formal institucional UFABC (report.pdf)"; \
+	_ui_help_cmd "ic"               "Compila o texto da IC com leitura limpa (ic.pdf)"; \
+	_ui_help_cmd "monolith"         "Gera e compila o monólito autocontido para Overleaf (monolith.pdf)"; \
+	_ui_help_cmd "proposal"         "Compila a proposta do projeto de pesquisa (proposal.pdf)"; \
+	_ui_help_cmd "poster"           "Compila o pôster do Simpósio de IC da UFABC (poster.pdf)"; \
+	_ui_help_sec "Artefatos Editoriais Vivos (Pós-IC):"; \
+	_ui_help_cmd "editorial"        "Compila todas as famílias editoriais (cards, minibooks, notebooks, slides)"; \
+	_ui_help_cmd "cards"            "Compila os cards de referência rápida (latex/cards)"; \
+	_ui_help_cmd "minibooks"        "Compila os mini-books monotemáticos (latex/minibooks)"; \
+	_ui_help_cmd "notebooks"        "Compila os cadernos ICPC e Maratona (latex/notebooks)"; \
+	_ui_help_cmd "slides"           "Compila as apresentações Beamer (latex/slides)"; \
+	_ui_help_sec "Módulos Individuais & Experimentos:"; \
+	_ui_help_cmd "dimacs"           "Gera todas as 80 instâncias de referência DIMACS + suíte bipartida"; \
+	_ui_help_cmd "bench"            "Executa todos os benchmarks (IC e Livro/Pós-IC)"; \
+	_ui_help_cmd "bench-ic"         "Executa e gera exclusivamente os benchmarks da IC (latex/tables, latex/figures)"; \
+	_ui_help_cmd "bench-book"       "Executa e gera os benchmarks do Livro / Pós-IC (latex/book/tables, latex/book/figures)"; \
+	_ui_help_cmd "bench-smoke"      "Smoke-test rápido: 1 instância .max e 1 .min (para depuração rápida)"; \
+	_ui_help_cmd "bench-artifacts"  "Gera tabelas finais (compactas, exaustivas) e gráficos para LaTeX"; \
+	_ui_help_sec "Módulos de Código & Experimentos:"; \
+	_ui_help_cmd "impl"             "Valida a sintaxe C++23 de todos os headers de algoritmos"; \
+	_ui_help_cmd "apps"             "Compila e executa as aplicações reais (Segmentação de Imagens)"; \
+	_ui_help_cmd "exp"              "Compila os drivers executáveis de benchmark (maxflow/mincost)"; \
+	_ui_help_cmd "generate"         "Gera instâncias sintéticas adicionais (grade, esparsas, piores casos)"; \
+	_ui_help_cmd "dimacs"           "Baixa geradores oficiais e cria instâncias canônicas DIMACS"; \
+	_ui_help_sec "Qualidade, Formatação & Git:"; \
+	_ui_help_cmd "test"             "Executa a suíte de testes de algoritmos e aplicações"; \
+	_ui_help_cmd "format"           "Formata todos os códigos C++ (clang-format) e documentação (prettier)"; \
+	_ui_help_cmd "clang-format"     "Formata exclusivamente códigos C++ (.hpp/.cpp) com clang-format"; \
+	_ui_help_cmd "prettier"         "Formata exclusivamente arquivos Markdown (.md) com prettier"; \
+	_ui_help_cmd "sync-code"        "Sincroniza algoritmos das Implementações com o LaTeX e monólito"; \
+	_ui_help_cmd "setup"            "Configura os githooks locais e permissões canônicas"; \
+	_ui_help_sec "Limpeza:"; \
+	_ui_help_cmd "clean"            "Limpa artefatos de compilação em todos os submódulos"; \
+	_ui_help_cmd "distclean"        "Expurga tudo incluindo instâncias DIMACS geradas"; \
+	_ui_help_cmd "clean-results"    "Remove resultados de medições, tabelas e gráficos gerados"; \
+	_ui_help_sec "Parâmetros de Benchmark (Customizáveis via CLI):"; \
+	printf "    %-22s %s\n" "WORKERS=1" "Trabalhadores concorrentes (padrão: 1, rigor científico)"; \
+	printf "    %-22s %s\n" "REPEATS=2" "Repetições por algoritmo em cada instância (padrão: 2)"; \
+	printf "    %-22s %s\n" "TIMEOUT=16" "Tempo limite em segundos por algoritmo (padrão: 16s)"; \
+	_ui_help_sec "CI/CD & GitHub Actions:"; \
+	_ui_help_cmd "actions"          "Resumo enxuto dos últimos runs de CI/CD (via gh)"; \
+	_ui_help_cmd "actions-audit"    "Auditoria estruturada de CI/CD (jobs, falhas e sinais)"; \
+	_ui_help_cmd "actions-logs"     "Exibe logs de falha dos últimos runs (via gh)"; \
+	_ui_help_cmd "actions-logs-all" "Exibe log completo de todos os últimos runs (via gh)"; \
+	_ui_help_cmd "actions-rerun"    "Re-executa apenas jobs falhos/cancelados"; \
+	_ui_help_cmd "actions-cancel"   "Cancela todos os runs ativos/travados"; \
+	printf '\n'
 
 ### ================================
 ### BATCH & WORKFLOW COMMANDS
@@ -89,27 +96,27 @@ help:
 bench-all: dimacs exp bench-pipeline
 
 bench-pipeline: dimacs exp
-	printf "\n$${_e}[1;34m==> [1/5] Executando benchmarks nas instâncias de referência...$${_e}[0m\n"
+	printf "\n==> [1/5] Executando benchmarks nas instâncias de referência...\n"
 	(cd "experiments" && $(MAKE) WORKERS=$(WORKERS) REPEATS=$(REPEATS) TIMEOUT=$(TIMEOUT) run)
-	printf "\n$${_e}[1;34m==> [2/5] Gerando tabelas brutas de experimentos...$${_e}[0m\n"
+	printf "\n==> [2/5] Gerando tabelas brutas de experimentos...\n"
 	(cd "experiments" && $(MAKE) tables)
-	printf "\n$${_e}[1;34m==> [3/5] Gerando gráficos de desempenho...$${_e}[0m\n"
+	printf "\n==> [3/5] Gerando gráficos de desempenho...\n"
 	(cd "experiments" && $(MAKE) plots)
-	printf "\n$${_e}[1;34m==> [4/5] Sincronizando CSVs e gerando artefatos finais consolidados para o LaTeX...$${_e}[0m\n"
+	printf "\n==> [4/5] Sincronizando CSVs e gerando artefatos finais consolidados para o LaTeX...\n"
 	(cd "experiments" && $(MAKE) sync-csv)
 	$(PYTHON) .scripts/generate_bench_artifacts.py
-	printf "\n$${_e}[1;34m==> [5/5] Reconstruindo monólito LaTeX integrado...$${_e}[0m\n"
+	printf "\n==> [5/5] Reconstruindo monólito LaTeX integrado...\n"
 	$(PYTHON) .scripts/build_monolith.py
-	printf "\n$${_e}[1;32m==> Pipeline de benchmarks concluído com sucesso total!$${_e}[0m\n\n"
+	printf "\n==> Pipeline de benchmarks concluído com sucesso total!\n\n"
 
 bench-publish: dimacs exp bench-all reports
-	printf "\n$${_e}[1;32m==> Pipeline de benchmarks e publicação de relatórios concluído com sucesso!$${_e}[0m\n\n"
+	printf "\n==> Pipeline de benchmarks e publicação de relatórios concluído com sucesso!\n\n"
 
 bench-research: dimacs exp bench-all latex
-	printf "\n$${_e}[1;32m==> Pipeline de reprodução científica completa (DIMACS + Benchmarks + Suíte LaTeX) concluído com sucesso!$${_e}[0m\n\n"
+	printf "\n==> Pipeline de reprodução científica completa (DIMACS + Benchmarks + Suíte LaTeX) concluído com sucesso!\n\n"
 
 bench-latex: dimacs exp bench-pipeline latex
-	printf "\n$${_e}[1;32m==> Pipeline de benchmarks e compilação LaTeX concluídos com sucesso!$${_e}[0m\n\n"
+	printf "\n==> Pipeline de benchmarks e compilação LaTeX concluídos com sucesso!\n\n"
 
 sync-all: sync-code bench-artifacts
 	$(PYTHON) .scripts/build_monolith.py
@@ -119,7 +126,7 @@ check-all: impl exp test
 	printf "%s\n" "Verificando integridade da sincronização de apêndices e monólito..."
 	$(PYTHON) .scripts/sync_listings.py --check
 	$(PYTHON) .scripts/build_monolith.py --check
-	printf "\n$${_e}[1;32m==> Todas as verificações de integridade e qualidade passaram com sucesso!$${_e}[0m\n\n"
+	printf "\n==> Todas as verificações de integridade e qualidade passaram com sucesso!\n\n"
 
 ### ================================
 ### FORMATTING & PRETTIER
@@ -275,3 +282,33 @@ distclean: clean
 
 clean-results:
 	(cd "experiments" && $(MAKE) clean-results)
+
+hooks:
+	$(UI) step "Configurando ganchos Git (.githooks)..."
+	chmod 0755 .githooks/pre-commit .githooks/commit-msg 2> "/dev/null" || true
+	git config core.hooksPath .githooks 2> "/dev/null" || true
+	$(UI) ok "core.hooksPath -> .githooks"
+
+ci: test
+	$(UI) ok "Pipeline local CI concluído"
+
+### ================================
+### GITHUB ACTIONS CLI
+### ================================
+actions:
+	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py summary $(ACTIONS_REPOS)
+
+actions-audit:
+	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py audit $(ACTIONS_REPOS)
+
+actions-logs:
+	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py logs-failed $(ACTIONS_REPOS)
+
+actions-logs-all:
+	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py logs-all $(ACTIONS_REPOS)
+
+actions-rerun:
+	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py rerun $(ACTIONS_REPOS)
+
+actions-cancel:
+	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py cancel $(ACTIONS_REPOS)
