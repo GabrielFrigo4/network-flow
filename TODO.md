@@ -308,13 +308,13 @@ Roteiro priorizado de modelagens, teoremas construtivos e problemas clássicos d
 
 ### 🥉 Nível 1: ICPC Regional e Nacional (Base Indispensável)
 
-| Modelagem / Técnica Alvo                                             | Motor Principal                | Problemas de Validação (Juízes Online)                                                 | LaTeX (Livro) | Código Local |        Status         |
-| :------------------------------------------------------------------- | :----------------------------- | :------------------------------------------------------------------------------------- | :-----------: | :----------: | :-------------------: |
-| **Capacidades em Vértices (_Vertex Splitting_ $v_{in}\to v_{out}$)** | `Dinic`                        | [CSES 1711 (_Distinct Routes_)](https://cses.fi/problemset/task/1711), SPOJ _DISJPATH_ |      ✅       |      ✅      |     ✅ Concluído      |
-| **Recuperação Explícita da Partição do Corte Mínimo $(S, T)$**       | `Dinic`                        | [CSES 1695 (_Police Chase_)](https://cses.fi/problemset/task/1695)                     |      ✅       |      ✅      |     ✅ Concluído      |
-| **Atribuição Bipartida e Escalonamento Ponderado**                   | `KuhnMunkres` / `SSP-Dijkstra` | [CSES 2129 (_Task Assignment_)](https://cses.fi/problemset/task/2129)                  |      ✅       |      ✅      |     ✅ Concluído      |
-| **Cobertura Mínima de Caminhos em DAG (Disjuntos e Transitivos)**    | `HopcroftKarp`                 | POJ 2060 (_Taxi Cab Scheme_), UVa 1184 (_Air Raid_)                                    |      ✅       |      ⏳      | ⏳ Implementar Código |
-| **Teorema de Dilworth e Anticadeia Máxima em Posets**                | `HopcroftKarp` + König         | POJ 1548 (_Robots_), SPOJ _MDOLLS_ (_Nested Dolls_)                                    |      ✅       |      ⏳      | ⏳ Implementar Código |
+| Modelagem / Técnica Alvo                                               | Motor Principal                | Problemas de Validação (Juízes Online)                                                 | LaTeX (Livro) | Código Local |        Status         |
+| :--------------------------------------------------------------------- | :----------------------------- | :------------------------------------------------------------------------------------- | :-----------: | :----------: | :-------------------: |
+| **Capacidades em Vértices (_Vertex Splitting_ $v\_{in}\to v\_{out}$)** | `Dinic`                        | [CSES 1711 (_Distinct Routes_)](https://cses.fi/problemset/task/1711), SPOJ _DISJPATH_ |      ✅       |      ✅      |     ✅ Concluído      |
+| **Recuperação Explícita da Partição do Corte Mínimo $(S, T)$**         | `Dinic`                        | [CSES 1695 (_Police Chase_)](https://cses.fi/problemset/task/1695)                     |      ✅       |      ✅      |     ✅ Concluído      |
+| **Atribuição Bipartida e Escalonamento Ponderado**                     | `KuhnMunkres` / `SSP-Dijkstra` | [CSES 2129 (_Task Assignment_)](https://cses.fi/problemset/task/2129)                  |      ✅       |      ✅      |     ✅ Concluído      |
+| **Cobertura Mínima de Caminhos em DAG (Disjuntos e Transitivos)**      | `HopcroftKarp`                 | POJ 2060 (_Taxi Cab Scheme_), UVa 1184 (_Air Raid_)                                    |      ✅       |      ⏳      | ⏳ Implementar Código |
+| **Teorema de Dilworth e Anticadeia Máxima em Posets**                  | `HopcroftKarp` + König         | POJ 1548 (_Robots_), SPOJ _MDOLLS_ (_Nested Dolls_)                                    |      ✅       |      ⏳      | ⏳ Implementar Código |
 
 ### 🥈 Nível 2: ICPC Nacional, Codeforces Div.1 e CSES Avançado
 
@@ -395,7 +395,7 @@ Provas formais integradas ao [`12_advanced_modeling.tex`](./latex/book/chapters/
 | Teorema / Resultado Formal                       | LaTeX | Prova Formal | Descrição                                                                                                                               |
 | :----------------------------------------------- | :---: | :----------: | :-------------------------------------------------------------------------------------------------------------------------------------- |
 | Redução de Picard (Fechamento de Peso Máximo)    |  ✅   |      ✅      | Bijeção entre cortes $s$-$t$ finitos e fechamentos em digrafos com identidade exata $p(U) = P^+ - \ccap(S, T)$.                         |
-| Viabilidade e Otimalidade com Cotas Inferiores   |  ✅   |      ✅      | Saturação total da superfonte compensadora $s^*$ na rede residual $c - l$ e preservação linear de custos $\sum w(a)l(a) + \cost(f'^*)$. |
+| Viabilidade e Otimalidade com Cotas Inferiores   |  ✅   |      ✅      | Saturação total da superfonte compensadora $s^_$ na rede residual $c - l$ e preservação linear de custos $\sum w(a)l(a) + \cost(f'^_)$. |
 | Expansão Unitária e Decomposição Ortogonal       |  ✅   |      ✅      | Equivalência de $b$-emparelhamentos por replicação nodal e aditividade $\sum_k \nu_{b_k}(G_k)$ sobre atributos disjuntos.               |
 | Cobertura Mínima em DAG e Teorema de Dilworth    |  ✅   |      ✅      | Igualdade $k^* = \|V\| - \nu(B(D))$ e dedução construtiva da igualdade cadeia-anticadeia via Teorema de König no fecho transitivo.      |
 | Linearização Exata de Custos Convexos por Partes |  ✅   |      ✅      | Argumento de troca garantindo o preenchimento sequencial dos arcos paralelos em ordem não decrescente de inclinação marginal.           |
