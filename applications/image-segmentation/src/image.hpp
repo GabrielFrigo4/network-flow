@@ -39,7 +39,6 @@ struct Image
 
 inline void skip_comments(std::ifstream &file)
 {
-	char c;
 	while (file >> std::ws && file.peek() == '#')
 	{
 		std::string line;

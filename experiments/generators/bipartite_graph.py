@@ -36,13 +36,15 @@ def write_bipartite_min(filepath, n_left, n_right, weighted_edges, comment):
 
 def gen_matching_sparse(n, deg, seed):
     rng = random.Random(seed)
-    edges = set()
+    target_deg = min(deg, n)
+    edges = []
     for u in range(1, n + 1):
-        edges.add((u, u))
-        while sum(1 for a, _ in edges if a == u) < deg:
-            v = rng.randint(1, n)
-            edges.add((u, v))
-    return sorted(edges)
+        neighbors = {u}
+        while len(neighbors) < target_deg:
+            neighbors.add(rng.randint(1, n))
+        for v in sorted(neighbors):
+            edges.append((u, v))
+    return edges
 
 
 def gen_matching_dense(n, density, seed):

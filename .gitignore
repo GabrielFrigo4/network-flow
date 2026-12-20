@@ -1,5 +1,5 @@
 # ----------------------------------------------------------------
-# Git Ignore: Network Flow Research Suite
+# Git Ignore: @@RESEARCH-TITLE@@ Research Suite
 # ----------------------------------------------------------------
 
 # ================================================================
@@ -83,6 +83,8 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 core
+!implementations/core/
+!implementations/core/**
 *.core
 vgcore.*
 
@@ -140,11 +142,3 @@ cmake-build-*/
 !latex/figures/**/*.pdf
 !**/figures/*.pdf
 !**/figures/**/*.pdf
-segment
-output.ppm
-**/output.ppm
-seeds
-*seeds.ppm
-**/seeds.ppm
-ppm
-.DS_Store?

@@ -1,3 +1,4 @@
+#include <stdexcept>
 #pragma once
 
 #include <cmath>
@@ -36,6 +37,7 @@ inline SegmentationGraph build_graph(
     const Image &img, const std::vector<Seed> &seeds, const double sigma = 30.0
 )
 {
+        if (sigma <= 0.0) throw std::invalid_argument("sigma must be > 0");
 	const Size num_pixels = img.width * img.height;
 	const Size source = num_pixels;
 	const Size sink = num_pixels + 1;

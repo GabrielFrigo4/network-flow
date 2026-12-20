@@ -49,7 +49,7 @@ inline std::vector<Seed> read_seeds(const std::string &filename)
 	{
 		std::string ext = filename.substr(filename.size() - 4);
 		for (char &c : ext)
-			c = static_cast<char>(std::tolower(c));
+			c = static_cast<char>(static_cast<char>(std::tolower(static_cast<unsigned char>(c))));
 		if (ext == ".ppm")
 			return read_seeds_from_ppm(filename);
 	}

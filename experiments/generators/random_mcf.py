@@ -143,10 +143,11 @@ def main():
             cost = random.randint(1, args.max_cost)
             arcs.append((u, v, 0, cap, cost))
 
+    max_arcs = N * (N - 1)
     if args.density == "sparse":
-        target_arcs = 4 * N
+        target_arcs = min(max_arcs, 4 * N)
     else:
-        target_arcs = int(0.08 * N * N)
+        target_arcs = min(max_arcs, int(0.08 * N * N))
 
     while len(edges) < target_arcs:
         u = random.randint(1, N)

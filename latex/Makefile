@@ -131,7 +131,7 @@ monolith.tex: report.tex report/cover.tex common/header.tex $(SECTIONS) $(APPEND
 	mkdir -p build
 	printf "%s" "-> Compilando $@... "
 	if command -v $(LATEXMK) > "/dev/null" 2>&1; then \
-		$(LATEXMK) -lualatex -silent -interaction=nonstopmode -outdir=build $< > "/dev/null" 2>&1 || true; \
+		$(LATEXMK) -lualatex -silent -interaction=nonstopmode -outdir=build $< > "/dev/null" 2>&1; \
 	else \
 		$(LUALATEX) -interaction=batchmode -output-directory=build $< > "/dev/null" 2>&1 || true; \
 		$(BIBTEX) build/$*.aux > "/dev/null" 2>&1 || true; \

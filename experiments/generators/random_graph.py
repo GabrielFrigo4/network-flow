@@ -24,10 +24,11 @@ def main():
     N = args.nodes
     C = args.max_cap
 
+    max_arcs = N * (N - 1)
     if args.density == 'sparse':
-        target_arcs = 4 * N
+        target_arcs = min(max_arcs, 4 * N)
     else:
-        target_arcs = int(0.1 * N * N)
+        target_arcs = min(max_arcs, int(0.1 * N * N))
 
     edges = set()
     while len(edges) < target_arcs:

@@ -89,7 +89,13 @@ static long get_max_rss_kb()
 #else
 	struct rusage usage{};
 	if (getrusage(RUSAGE_SELF, &usage) == 0)
-		return usage.ru_maxrss;
+		return (
+#ifdef __APPLE__
+    (usage.ru_maxrss / 1024)
+#else
+    usage.ru_maxrss
+#endif
+);
 	return 0;
 #endif
 }
