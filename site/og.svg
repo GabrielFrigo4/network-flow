@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#202c3d" stroke-opacity="0.4" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#080b10"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="44" y="44" width="1112" height="542" rx="18" fill="#0f141c" fill-opacity="0.72" stroke="#202c3d" stroke-width="1.5"/>
+  <rect x="44" y="44" width="1112" height="4" rx="2" fill="#38bdf8" fill-opacity="0.85"/>
+
+  <rect x="88" y="96" width="84" height="48" rx="10" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="130" y="127" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle">flow</text>
+  <text x="192" y="117" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="1.8">Research / Network Flow</text>
+  <text x="192" y="138" fill="#97aac3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">flow.gabrielfrigo.dev.br</text>
+
+  <text x="88" y="264" fill="#e9eff8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-1">Network Flow</text>
+  <text x="88" y="328" fill="#e9eff8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="34" font-weight="600" letter-spacing="-0.4">Pesquisa aplicada em fluxos em redes e otimizacao combinatoria</text>
+  <text x="88" y="392" fill="#97aac3" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="22">Implementacoes, experimentos reprodutiveis e monografias em fluxos em redes e algoritmos de otimizacao combinatoria.</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600">
+    <rect x="88" y="476" width="128" height="34" rx="7" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="152" y="498" fill="#38bdf8" text-anchor="middle">accent #38bdf8</text>
+    <rect x="228" y="476" width="136" height="34" rx="7" fill="#1e293b" fill-opacity="0.6" stroke="#2d3c54"/>
+    <text x="296" y="498" fill="#97aac3" text-anchor="middle">rgb(56, 189, 248)</text>
+  </g>
+
+  <text x="1112" y="500" fill="#687b95" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end">ZERO CDNS // CSP ESTRITO</text>
+  <line x1="88" y1="538" x2="1112" y2="538" stroke="#202c3d" stroke-width="1"/>
+  <text x="88" y="564" fill="#687b95" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">github.com/GabrielFrigo4/network-flow</text>
+  <text x="1112" y="564" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end">https://flow.gabrielfrigo.dev.br/</text>
+</svg>
