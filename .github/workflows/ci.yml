@@ -103,7 +103,9 @@ jobs:
               if: hashFiles('implementations/Makefile') != ''
               run: |
                   make -C implementations check
-                  make -C implementations smoke-test
+                  if grep -q '^smoke-test:' implementations/Makefile; then
+                      make -C implementations smoke-test
+                  fi
 
             - name: Run Template Smoke Tests
               if: hashFiles('tests/test_template_smoke.py') != ''
